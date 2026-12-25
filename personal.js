@@ -1,7 +1,7 @@
 /* Private recipes are imported locally; they never join the public source tree. */
 const TOOL_MAP={katsu:["Airfryer","Casserole","Poêle"],butter:["Airfryer","Casserole","Poêle"],swedish:["Airfryer","Casserole"],stroganoff:["Airfryer","Poêle","Casserole"],korean:["Airfryer","Casserole"],fish:["Airfryer","Casserole"],cajun:["Airfryer","Casserole","Poêle"],mustard:["Airfryer","Casserole"],lasagna:["Airfryer","Poêle","Casserole"],mushroom:["Airfryer","Casserole","Poêle"],gyros:["Airfryer"],teriyaki:["Airfryer","Casserole"],falafel:["Airfryer","Casserole","Blender"],cordon:["Airfryer","Casserole"],schnitzel:["Airfryer","Poêle","Casserole"],tofu:["Airfryer","Casserole"],tikka:["Airfryer","Casserole","Poêle"],burrito:["Airfryer","Poêle","Casserole"],lemonfish:["Airfryer","Casserole"],sweet:["Airfryer","Casserole"]};
 let catTool="",catFamily="",catEnergy="",catSource="",catSort="default",catProtein="",privateSelected=null;
-const publicTools=r=>TOOL_MAP[r.id]||["Airfryer"];
+const publicTools=r=>TOOL_MAP[baseId(r.id)]||["Airfryer"];
 const privateRecipes=()=>Array.isArray(state.privateRecipes)?state.privateRecipes:[];
 const isPrivate=r=>r?.id?.startsWith("notion-")||r?.id?.startsWith("personal-");
 function catMeta(r){if(isPrivate(r))return {tools:r.tools||[],family:r.family||"Autre",source:"Notion",kcal:r.kcal,protein:r.protein,cost:r.servings&&r.totalCost!=null?r.totalCost/r.servings:null,mins:null};let n=nutrition(r);return {tools:publicTools(r),family:"Plat",source:"MEAL.OS",kcal:n.kcal,protein:n.protein,cost:n.cost,mins:r.mins}}
