@@ -40,3 +40,6 @@ Prix au prorata estimatifs hors conditionnement réel; certains plats apportent 
 HTML/CSS/JavaScript sans dépendances. recipes.js contient les ingrédients et recettes; guides.js les scripts culinaires; scenes.js l’ordre des gestes par recette; art.js les dessins SVG; motion.js le moteur et le lecteur; cook.js le mode cuisine; app.js le catalogue, planning, stock et suivi. Le service worker met en cache les ressources. Aucun outil externe à l'exécution.
 
 Voir CLAUDE.md pour le prochain cycle.
+
+### V0.5 — accompagnements interchangeables
+Les recettes d'origine ne changent pas. Les options compatibles sont disponibles sur la fiche et dans chaque case du planning : légumes vapeur (haricots verts, petits pois, carottes), légumes Ninja (carottes), riz/pâtes et potatoes/patates douces pour les plats concernés. La variante est un identifiant stable, utilisé pour ses quantités, son coût, ses apports, ses animations et son stock distinct. Les choix ne sont pas appliqués rétroactivement aux portions déjà cuisinées. Les photos sont des illustrations de la recette d’origine; une variante n'a pas encore de photo dédiée. Les durées et valeurs restent indicatives. Tests : `node tests/sides.cjs` en plus des tests V0.4.
