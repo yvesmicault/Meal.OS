@@ -45,8 +45,10 @@ function whole(k,cut=false){switch(k){
  case 'saumon':return P('M-44 -20Q0 -27 44 -20Q49 0 44 20Q0 26 -44 20Q-49 0 -44 -20Z',COL.saumon,'#bf5a36',2)+L('M-30 -20Q-18 0 -30 20M-13 -22Q-1 0 -13 22M5 -22Q17 0 5 22M22 -21Q34 0 22 21','#fbc7a6',3);
  case 'tofu':return R(-42,-24,84,48,5,COL.tofu,'#cdbb8c',2)+L('M-28 -10h14M4 8h18M18 -12h8M-20 12h8','#e6d9b0',2);
  case 'pommes':return P('M-42 4C-46 -18 -20 -28 4 -26C30 -26 48 -12 44 6C40 24 14 27 -8 25C-28 25 -40 20 -42 4Z',cut?'#f4dc90':'#c99a5b',cut?'#b9853f':'#8f653a',cut?3:2)+(cut?L('M-22 -4Q0 -15 24 -6','#fbeebb',3):L('M-20 -8l4 2M8 -14l4 1M20 6l5 -1M-10 12l4 1','#8f653a',2.4));
+ case 'patateDouce':return P('M-42 2Q-34 -21 5 -19Q31 -18 44 -1Q33 18 2 21Q-29 21 -42 2Z','#db985c','#995931',2)+L('M-22 -8l7 -2M10 10l8 -3','#b36a3c',2);
  case 'carotte':return P('M-48 0C-46 -7 10 -15 32 -13Q42 -11 42 0Q42 11 32 13C10 15 -46 7 -48 0Z',COL.carotte,'#b45c1d',2)+L('M-22 -5l2 6M0 -8l2 7M20 4l2 6','#c96a26',2)+(cut?'':L('M42 0Q50 -10 56 -14M42 0H58M42 0Q50 9 56 13','#5d8f45',4));
  case 'oignon':return P('M-32 0C-32 -20 -12 -28 6 -26C24 -25 38 -13 38 0C38 14 24 25 6 26C-12 28 -32 20 -32 0Z',cut?'#f7ecf2':'#d39a62',cut?'#b58aa6':'#9d6535',2)+(cut?[25,18,11,5].map(r=>E(5,0,r*1.08,r*.86,'none','#c9a3bd',1.6)).join(''):L('M-31 0Q0 -22 37 -2M-31 0Q0 20 37 3M-31 0H37','#b87a45',1.4)+P('M-30 -4L-46 -1L-30 5Z','#d39a62','#9d6535',1.4));
+ case 'haricotsVerts':return [-20,-10,0,10,20].map((x,i)=>at(x,0,L('M-28 3Q0 -13 28 3',COL.haricotsVerts,6)+L('M-21 1Q0 -9 21 1','#94be74',1.5),1,i*5-10)).join('');
  case 'brocoli':return P('M-8 0L-10 27Q0 32 10 27L8 0Z','#a9c777','#6f9448',1.5)+FLORETS.map(([x,y,r])=>at(x,y,floret(r))).join('');
  case 'poivron':return P('M-38 -4C-40 -24 -18 -27 -6 -20C6 -28 38 -26 42 -4C44 14 26 26 10 22C-4 27 -34 24 -38 -4Z',COL.poivron,'#94271f',2)+(cut?'':P('M-38 -5q-12 -1 -15 -9l7 -3q3 7 9 7Z','#5b8a3f','#3f6a2c',1.4))+L('M-24 -12Q-14 -20 -4 -15M12 -16Q26 -18 32 -7','#f09a85',4);
  case 'champignon':return [-34,0,34].map((x,i)=>at(x,-2+(i%2)*3,mushroom(cut),.98)).join('');
@@ -80,9 +82,11 @@ function piece(k,{st='raw',b=0,form='',tint=null}={}){
  case 'lamelle':return P('M-17 -4Q0 -9 17 -4Q19 2 15 5Q0 2 -15 6Q-20 1 -17 -4Z',cook(c),e)+L('M-10 -2Q0 -5 10 -2',blend(cook(c),'#fff',.4),1.6);
  case 'poulet':case 'porc':case 'tofu':case 'cube':{let d=P(k==='tofu'?'M-10 -9L9 -10L10 9L-9 10Z':'M-11 -7Q-3 -12 9 -9Q13 0 9 9Q-1 12 -10 8Q-13 0 -11 -7Z',cook(c),e)+L('M-6 -5Q0 -8 6 -5',blend(cook(c),'#ffffff',.45),2);if(crumb){const r=rng(9);for(let i=0;i<10;i++)d+=P('M'+f1(lerp(-8,7,r()))+' '+f1(lerp(-7,7,r()))+'l3 -1l-1 3z',i%2?'#f6d696':'#b87a33')}return d}
  case 'boeuf':return P('M-5 -3Q0 -7 5 -3Q8 1 4 4Q-1 7 -5 4Q-8 1 -5 -3Z',blend(cook(c),'#7a4a30',.15),e,1);
+ case 'patateDouce':return P('M-15 5Q-10 -10 3 -10Q14 -8 16 5Q0 11 -15 5Z',blend('#f5ab55','#c66b29',b*.6),'#a6612d',1.8)+L('M-8 0Q0 -5 8 -1','#fbd497',1.8);
  case 'pommes':return P('M-15 5Q-10 -10 3 -10Q14 -8 16 5Q0 11 -15 5Z',blend('#f4dc90','#d08a34',b*.6),blend('#b9853f','#7d4a1c',b*.5),1.8)+L('M-8 0Q0 -5 8 -1','#fbeebb',1.8);
  case 'des':return R(-6,-6,12,12,2.5,cook(c),e,1.2)+L('M-3 -3h5',blend(cook(c),'#fff',.45),1.4);
  case 'carotte':return R(-6,-5.5,12,11,3,cook(c),e,1.2)+L('M-3 -2.5h5','#f9b67f',1.5);
+ case 'haricotsVerts':return L('M-13 2Q0 -7 13 2',cook(c),5)+L('M-9 0Q0 -4 9 0','#a0c47d',1.2);
  case 'brocoli':return at(0,-3,floret(11,b));
  case 'poivron':return P('M-14 1Q-8 -8 0 -7Q9 -7 14 1Q9 6 6 1Q0 -2 -6 2Q-10 7 -14 1Z',cook(c),e,1.2)+L('M-7 -3Q0 -6 6 -3','#f09a85',1.6);
  case 'champignon':return at(0,-2,mushroom(true)+(b?P('M-15 0C-17 -17 17 -17 15 0C14 5 -14 5 -15 0Z','rgba(150,90,40,'+f1(b*.4)+')'):''),.78);
