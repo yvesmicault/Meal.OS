@@ -1,0 +1,5 @@
+meal-os-sauvegarde-*.json
+*.local.json
+.env
+node_modules/
+.DS_Store
