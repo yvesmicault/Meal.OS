@@ -2,7 +2,7 @@
    Pause, retour, images fixes et tests utilisent donc exactement le même dessin. */
 const LIQUID=new Set(['creme','coco','lait','yaourt','oeuf','huile','moutarde','soja','miel','gochujang','tahini','cacahuete','sauceChili','citron','tomate','beurre','eau']);
 const POWDER=new Set(['farine','chapelure','curry','epices']);
-const SMALL={boeuf:26,riz:46,semoule:80,pois:44,poisChiches:34,haricots:20,oignon:15,carotte:18,poivron:13,champignon:12,concombre:20,cornichons:16,pates:22,spaetzle:26,pommes:11,brocoli:11,poulet:10,tofu:13,fromage:16};
+const SMALL={boeuf:26,riz:46,semoule:80,pois:44,poisChiches:34,haricots:20,oignon:15,carotte:18,poivron:13,champignon:12,concombre:20,cornichons:16,pates:22,spaetzle:26,pommes:11,brocoli:11,haricotsVerts:18,poulet:10,tofu:13,fromage:16};
 const baseKey=x=>/^[*~!]/.test(x)?null:x;
 /* Ingrédients ajoutés dans une scène (hors éléments déjà préparés). */
 function sceneAdds(s){
@@ -23,7 +23,7 @@ function queueRows(s,c){return s.items.map(x=>{const h=x[0];
 function drawQueue(rows,active,color){const h=Math.min(35,222/rows.length);return rows.map((q,i)=>{const y=10+i*h,on=i===active,past=i<active;
  return fade(on?1:past?.82:1,R(8,y,116,h-3,8,on?'#26443a':'#fffaf0',on?null:'#d9cfb8',1)+(q.act?L('M15 '+f1(y+h/2-1.5)+'h8m-3.5 -3.5l3.5 3.5l-3.5 3.5',on?'#f3c58f':'#a5522a',2):O(19.5,y+h/2-1.5,5.5,q.pseudo&&!/eau/i.test(q.pseudo)?'#8c8476':q.k==='sauce'?color:COL[q.k]||'#ccc','rgba(60,45,25,.45)',1))
  +T(30,y+h/2-3,q.name,{size:q.name.length>15?9.8:11.6,fill:on?'#fffaf0':'#26342b'})+T(30,y+h/2+9.4,q.sub,{size:h<32&&q.sub.length>13?10:11,w:q.done||q.pseudo||q.act?500:800,fill:on?'#f6d3a5':past?'#4e5a50':'#8a431f'}))+(past&&!q.act?T(121,y+h/2-3,'✓',{size:10,fill:'#2f6b4a',a:'end'}):'')}).join('')}
-const queuePhases=(s,c)=>{const rows=queueRows(s,c),m=rows.length;return rows.map((q,i)=>[i/m*.9,q.act?q.act+(s.note&&q.sub===s.note?' · '+s.note.toLowerCase():''):q.done?q.name+' : '+q.sub:q.pseudo?q.name:shortName(q.k)+' · '+q.sub]).concat([[.93,s.mash?'Purée lisse':s.kind==='blend'?'Texture encore grossière':s.coat?'Tous les morceaux sont enrobés':s.v==='pot'?'Prêt à égoutter':s.v==='steam'?'Tendre et bien vert':'Mélange prêt']])};
+const queuePhases=(s,c)=>{const rows=queueRows(s,c),m=rows.length;return rows.map((q,i)=>[i/m*.9,q.act?q.act+(s.note&&q.sub===s.note?' · '+s.note.toLowerCase():''):q.done?q.name+' : '+q.sub:q.pseudo?q.name:shortName(q.k)+' · '+q.sub]).concat([[.93,s.mash?'Purée lisse':s.kind==='blend'?'Texture encore grossière':s.coat?'Tous les morceaux sont enrobés':s.v==='pot'?'Prêt à égoutter':s.v==='steam'?'Vérifier la tendreté':'Mélange prêt']])};
 function queueState(s,t){const m=s.items.length,x=clamp(t/.9)*m,i=Math.min(m-1,Math.floor(x));return {m,i:t>=.93?m:i,local:i<m?clamp(x-i):1,seg:j=>clamp(x-j)}}
 
 const HEAT={doux:'Feu doux',feu:'Sur le feu'};
@@ -184,12 +184,12 @@ plate:{view:'Vue de dessus',dur:8,phases:(s,c)=>plateParts(s,c).map((p,i,a)=>[i/
  G.forEach(([bx,by,w,hh],b)=>{d+=R(bx+3,by+4,w,hh,14,'rgba(68,52,30,.18)')+R(bx,by,w,hh,14,'#c3cec6','#7f9187',2)+R(bx+6,by+6,w-12,hh-12,9,'#e6ece6','#a9b6ad',1);const ix=bx+9,iy=by+9,iw=w-18,ih=hh-18,z=n===1?1.45:n===2?1.05:.8,delay=b*.09;
  parts.forEach((p,j)=>{const q=ramp(clamp(x-j),.08+delay,.55+delay);if(q<=0)return;d+=fade(q,at(0,-(1-q)*16,platePart(p,s,ix,iy,iw,ih,z),1))});d+=O(bx+w-3,by+3,9,'#26443a')+T(bx+w-3,by+7,String(b+1),{size:10.5,w:800,fill:'#fff',a:'middle'})});return d}},
 /* Lasagnes : repos puis découpe en n parts. */
-portion:{view:'Vue de dessus',dur:7,phases:(s,c)=>[[0,'Gratin doré, feuilles tendres'],[.15,'Laisser reposer : les couches se tiennent'],[.45,c.n===1?'Une portion':'Découper en '+c.n+' parts égales'],[.86,'Brocolis · '+grams(c.r,'brocoli',1)+' cru / portion']],
+portion:{view:'Vue de dessus',dur:7,phases:(s,c)=>[[0,'Gratin doré, feuilles tendres'],[.15,'Laisser reposer : les couches se tiennent'],[.45,c.n===1?'Une portion':'Découper en '+c.n+' parts égales'],[.86,SIDE_LABEL[c.r.choices?.brocoli||'brocoli']+' · '+grams(c.r,c.r.choices?.brocoli||'brocoli',1)+' cru / portion']],
  draw(s,t,c){const n=c.n,q=ramp(t,.62,.82),cols=n===4?2:n,rows=n===4?2:1,x=60,y=34,w=240,h=150;let d=shadow(184,196,150,14)+R(x-14,y-14,w+28,h+28,18,'#8d9893','#59635d',2.5)+R(x-5,y-5,w+10,h+10,10,'#6b7772');const r=rng(3);
  for(let i=0;i<n;i++){const cx=i%cols,cy=Math.floor(i/cols),pw=w/cols,ph=h/rows,gx=x+cx*pw+q*3,gy=y+cy*ph+q*3,W=pw-q*6,H=ph-q*6;d+=R(gx,gy,W,H,q*6,'#e9b04a','#a9661f',1.6);for(let j=0;j<Math.round(46/n)+6;j++)d+=O(gx+6+r()*(W-12),gy+6+r()*(H-12),2+r()*5,['#f7d27a','#c9772c','#b5482f','#fbe3a0'][Math.floor(r()*4)]);if(t>.84)d+=fade(ramp(t,.84,.92),O(gx+W/2,gy+H/2,14,'#26443a')+T(gx+W/2,gy+H/2+5,String(i+1),{size:14,w:800,fill:'#fff',a:'middle'}))}
  if(t<.45)d+=steam(180,60,t,'#fff')+(t>.13?R(120,94,120,30,15,'#26443a')+T(180,113.5,'Laisser reposer',{size:11,fill:'#fff8ea',a:'middle'}):'');
  if(t>.45&&t<.66&&n>1){const p=(t-.45)/.21;d+=n===4&&p>.5?at(lerp(70,290,(p-.5)*2),y+h/2,knife(),1.1,90):at(x+w/(n===3?3:2)*(n===3&&p>.5?2:1),lerp(50,160,n===3||n===4?(p*2)%1:p),knife(),1.1)}
- return d+at(26,218,piece('brocoli'),.9)+T(42,222,'Servir avec les brocolis : '+grams(c.r,'brocoli',1)+' cru par portion',{size:11.5})}}
+ return d+at(26,218,piece(c.r.choices?.brocoli||'brocoli'),.9)+T(42,222,SIDE_LABEL[c.r.choices?.brocoli||'brocoli']+' : '+grams(c.r,c.r.choices?.brocoli||'brocoli',1)+' cru par portion',{size:11.5})}}
 };
 const zoneName=z=>z.name.replace(' · BAKE','');
 function basket(x,y,w,h,z,load,num,{appear=1,b=0}={}){let d=R(x,y,w,h,13,'#1c2420','#59635d',2)+R(x+7,y+7,w-14,h-14,8,'#2b332f');for(let i=0;i<48;i++)d+=O(x+17+(i%8)*(w-34)/7,y+16+Math.floor(i/8)*(h-32)/5,1.7,'#111714');
@@ -198,7 +198,7 @@ function basket(x,y,w,h,z,load,num,{appear=1,b=0}={}){let d=R(x,y,w,h,13,'#1c242
  return d+trayGrid(load,x+9,y+11,w-18,h-22,num,{appear:i=>clamp(appear*1.25*num-i),b})}
 function plateParts(s,c){const per=k=>grams(c.r,k,1),side=GUIDES[c.r.id].sideKey,a=[];const raw=k=>k==='puree'?per('pommes'):per(k);
  a.push({t:'base',k:s.base[0],name:s.base[1],sub:raw(s.base[0])+' cru / portion'});
- if(!['riz','pates','pommes','puree'].includes(s.base[0]))a[0].sub=raw(s.base[0])+' / portion';
+ if(!['riz','pates','pommes','patateDouce','puree'].includes(s.base[0]))a[0].sub=raw(s.base[0])+' / portion';
  a.push({t:'main',k:s.main[0],name:s.main[1],sub:s.main[5]?raw(s.main[0])+' + '+per(s.main[5]):raw(s.main[0])+(s.main[0]==='poisChiches'?' pois chiches / p.':['tofu'].includes(s.main[0])?' / portion':' cru / portion')});
  if(s.veg)a.push({t:'veg',k:s.veg[0],name:s.veg[1],sub:s.veg[3]?per(s.veg[0])+' + '+per(s.veg[3])+' cru':per(s.veg[0])+' cru / portion'});
  if(s.sauce)a.push({t:'sauce',name:s.sauce[1],sub:s.sauce[2]+(c.n>1&&s.sauce[2].length<12?' · ÷ '+c.n:'')});
