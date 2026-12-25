@@ -11,3 +11,10 @@ mustard:{type:"decoupe",prep:["Couper les pommes de terre en cubes ou en quartie
 lasagna:{type:"montage",prep:["Cuire le bœuf haché et l’oignon complètement à la poêle; ajouter tomate.","Faire fondre le beurre, ajouter farine, puis lait progressivement pour la béchamel.","Dans un plat adapté au tiroir, alterner bolognaise, feuilles et béchamel; terminer par le fromage."],sauce:["Vérifier que les feuilles sont suffisamment couvertes de sauce.","Vérifier le mode de cuisson et les indications du paquet de lasagnes.","Cuire les brocolis à la vapeur à côté."],accomp:"Brocolis vapeur",keys:["boeuf","oignon","tomate","huile","beurre","farine","lait","lasagne","fromage"],sauceKeys:["brocoli"],sideKey:null},
 mushroom:{type:"decoupe",prep:["Détailler le poulet en morceaux d’épaisseur régulière.","Émincer les champignons.","Assaisonner puis répartir l’huile entre poulet et champignons."],sauce:["Faire revenir l’oignon émincé.","Ajouter la crème et le fromage à feu doux.","Incorporer les champignons cuits; servir avec le poulet et le riz."],accomp:"Riz basmati",keys:["poulet","champignon","huile"],sauceKeys:["oignon","creme","fromage"],sideKey:"riz"}
 };
+// The same six-step workflow uses each recipe's own instructions and ingredients.
+for(const r of RECIPES.slice(10)){
+ const panure=Object.hasOwn(r.ingredients,"chapelure"),type=panure?"panure":r.id==="falafel"?"boulettes":["gyros","tikka"].includes(r.id)?"marinade":"decoupe";
+ const prepkeys=Object.keys(r.ingredients).filter(k=>["poulet","saumon","colin","porc","tofu","poisChiches","pommes","brocoli","poivron","carotte","chapelure","farine","oeuf","huile","jambon","fromage","epices"].includes(k));
+ const sideKey=["riz","pates","semoule","spaetzle"].find(k=>r.ingredients[k])||null;
+ GUIDES[r.id]={type,prep:[r.prep],sauce:[r.side],accomp:sideKey?ING[sideKey][0]:r.id==="cordon"?"Potatoes":r.id==="lemonfish"?"Purée et petits pois":"Potatoes",keys:prepkeys,sauceKeys:Object.keys(r.ingredients).filter(k=>!prepkeys.includes(k)&&k!==sideKey),sideKey};
+}
