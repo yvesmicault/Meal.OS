@@ -1,7 +1,7 @@
 const vm=require('vm'),fs=require('fs'),assert=require('assert');const els={};
 function el(s){return els[s]??(els[s]={innerHTML:'',value:'',classList:{add(){},remove(){}},addEventListener(){},showModal(){this.open=true},close(){this.open=false}})}
 const store={};const context={console,document:{querySelector:el},location:{hash:'#accueil',protocol:'file:'},window:{addEventListener(){},scrollTo(){}},localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v},navigator:{},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},Date,crypto:require('crypto').webcrypto,confirm:()=>true};
-vm.createContext(context);const path=require('path').join(__dirname,'../');vm.runInContext(['recipes.js','guides.js','personal.js','planner.js','art.js','scenes.js','motion.js','app.js','cook.js'].map(x=>fs.readFileSync(path+x,'utf8')).join('\n'),context);
+vm.createContext(context);const path=require('path').join(__dirname,'../');vm.runInContext(['recipes.js','guides.js','personal.js','planner.js','art.js','scenes.js','sides.js','motion.js','app.js','cook.js'].map(x=>fs.readFileSync(path+x,'utf8')).join('\n'),context);
 function run(code){return vm.runInContext(code,context)}
 assert(run('RECIPES.length')===20);
 assert(run('RECIPES.every(r=>nutrition(r).kcal>=950&&nutrition(r).kcal<=1050)'));
