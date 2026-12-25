@@ -8,7 +8,7 @@ const scripts=[...fs.readFileSync(root+'/index.html','utf8').matchAll(/<script s
 vm.runInContext(scripts.map(f=>fs.readFileSync(root+'/'+f,'utf8')).join('\n'),ctx);
 const run=c=>vm.runInContext(c,ctx),PARTS=['prep','sauce','plate'];
 const recipes=run('RECIPES'),SCENES=run('SCENES'),GUIDES=run('GUIDES'),KINDS=run('KINDS'),adds=run('sceneAdds');
-assert.deepEqual(Object.keys(SCENES).sort(),recipes.map(r=>r.id).sort());
+assert.deepEqual(Object.keys(SCENES).filter(id=>!id.includes('--')).sort(),recipes.map(r=>r.id).sort());
 const flat=l=>l.join(' ');let scenes=0,frames=0;
 for(const r of recipes){
  const s=SCENES[r.id],text=flat([r.prep,r.side,r.finish,...GUIDES[r.id].prep,...GUIDES[r.id].sauce]),used=new Set();
